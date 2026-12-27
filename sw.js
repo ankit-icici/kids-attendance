@@ -13,7 +13,7 @@
    users to a stale version and a deploy silently never arrives. Here the
    network always wins when it is reachable, and the cache is only a fallback. */
 
-var CACHE = "attendance-v11";
+var CACHE = "attendance-v12";
 var SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", function(e){
@@ -22,9 +22,10 @@ self.addEventListener("install", function(e){
 });
 
 self.addEventListener("activate", function(e){
+  /* Only its own: other apps on this address keep theirs in the same place. */
   e.waitUntil(
     caches.keys().then(function(keys){
-      return Promise.all(keys.map(function(k){ return k===CACHE?null:caches.delete(k); }));
+      return Promise.all(keys.map(function(k){ return /^attendance-v/.test(k) && k!==CACHE?caches.delete(k):null; }));
     }).then(function(){ return self.clients.claim(); })
   );
 });

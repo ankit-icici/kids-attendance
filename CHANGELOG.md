@@ -2,6 +2,13 @@
 
 All notable changes to this project are recorded here. Newest at the top.
 
+## v12 — Updates no longer wipe the other apps' offline copies (Dec 27, 2026)
+- **Why:** all the owner's apps are served from `ankit-icici.github.io`, so they share one
+  cache store. On every update `sw.js` deleted every cache except its own, so the other apps
+  could stop opening without signal until they were next opened online.
+- **Fix:** `sw.js` now deletes only its own older caches (`attendance-v*`). Nothing else in
+  the app changed, and the attendance data was never affected (it isn't kept in the cache).
+
 ## v11 — A 4-digit family code brings a cleared phone back (Nov 24, 2026)
 - **Why:** on Nov 24, 2026 the owner cleared Chrome's browsing data. That wiped the
   phone's copy *and* the saved database address and space code, so the app came back

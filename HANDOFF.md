@@ -56,7 +56,9 @@ README.md, CHANGELOG.md, LICENSE
 5. sw.js must keep a fetch handler — Chrome's installability check depends on it, and
    installability is what earns persistent storage. It must stay NETWORK-FIRST. Never
    make it cache-first: that pins me to a stale version and deploys silently never
-   arrive. Bump the CACHE constant in sw.js on every release.
+   arrive. Bump the CACHE constant in sw.js on every release. It may delete only caches
+   named attendance-v*: all my apps share one address and one cache store, and up to v11
+   each update wiped the other apps' offline copies.
 6. All colours come from CSS variables. Kid theming swaps --accent / --accent-soft /
    --kidc. Don't hardcode colours.
 7. If you change anything inside the PURE SYNC CORE block in index.html —
